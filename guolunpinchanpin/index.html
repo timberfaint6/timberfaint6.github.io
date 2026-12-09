@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国伦品产品_国伦品官网_品牌产品与品质管理解析</title>
+<meta name="description" content="国伦品产品官方网站，介绍国伦品产品体系、品质标准、产品系列与选购指南，解读国伦品产品研发理念与服务保障，为用户提供可靠的国伦品产品资讯。">
+<meta name="keywords" content="国伦品产品,国伦品官网,国伦品产品系列,国伦品品质标准">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-deep:#123a56;
+  --accent:#e08a3c;
+  --accent-soft:#f8e7d3;
+  --ink:#1d2b33;
+  --muted:#5b6b73;
+  --line:#dbe4e9;
+  --bg:#f4f7f9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(20,55,80,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;}
+h1,h2,h3{line-height:1.35;font-weight:700;letter-spacing:.5px;}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem);}
+h2{font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--brand-deep);}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--brand-deep);}
+p{color:var(--muted);}
+
+/* 顶部导航 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.18rem;color:var(--brand-deep);letter-spacing:1px;}
+.logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;}
+nav.main ul{display:flex;gap:26px;align-items:center;}
+nav.main a{font-size:.95rem;color:var(--muted);padding:6px 2px;border-bottom:2px solid transparent;transition:.25s;}
+nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none;}
+.nav-tools{display:flex;align-items:center;gap:12px;}
+.btn{
+  display:inline-block;border:none;cursor:pointer;font:inherit;
+  background:var(--brand);color:#fff;padding:10px 20px;border-radius:999px;
+  font-size:.92rem;transition:.25s;box-shadow:0 4px 12px rgba(31,95,139,.25);
+}
+.btn:hover,.btn:focus-visible{background:var(--brand-deep);transform:translateY(-1px);outline:2px solid var(--accent);outline-offset:2px;}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);box-shadow:none;}
+.btn.ghost:hover{background:var(--brand);color:#fff;}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--brand-deep);margin:4px 0;transition:.25s;}
+
+/* 移动端导航 */
+@media(max-width:860px){
+  nav.main{
+    position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  nav.main.open{max-height:420px;}
+  nav.main ul{flex-direction:column;gap:0;padding:8px 20px 18px;}
+  nav.main li{width:100%;border-bottom:1px dashed var(--line);}
+  nav.main a{display:block;padding:12px 0;border-bottom:none;}
+  nav.main a:hover{border-bottom:none;color:var(--brand);}
+  .menu-toggle{display:block;}
+  .nav-tools .btn:not(.ghost){display:none;}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#eaf3f8 0%,#f6f1e8 100%);
+  padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px;}}
+.hero .tag{
+  display:inline-block;background:var(--accent-soft);color:#a25b12;
+  padding:5px 14px;border-radius:999px;font-size:.82rem;margin-bottom:18px;font-weight:600;
+}
+.hero p.lead{font-size:1.05rem;margin:18px 0 26px;max-width:46ch;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative;
+}
+.hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+.hero-stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand);}
+.hero-stats div span{font-size:.86rem;color:var(--muted);}
+
+/* 通用 section */
+section.block{padding:clamp(48px,7vw,84px) 0;}
+section.alt{background:#fff;}
+.sec-head{max-width:720px;margin-bottom:40px;}
+.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;}
+.sec-head p{margin-top:12px;}
+
+/* 产品卡片网格 */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;}
+.p-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease;
+  display:flex;flex-direction:column;border:1px solid transparent;
+}
+.p-card:hover,.p-card:focus-within{transform:translateY(-6px);box-shadow:0 16px 36px rgba(20,55,80,.14);border-color:#cfe0ea;}
+.p-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s ease;}
+.p-card:hover img{transform:scale(1.04);}
+.p-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.p-body h3{font-size:1.12rem;}
+.p-body p{font-size:.92rem;flex:1;}
+.p-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;}
+.p-tag{background:#eaf3f8;color:var(--brand);padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:600;}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:7px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.86rem;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.empty-hint{display:none;padding:30px;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);}
+
+/* 品质标准列表 */
+.quality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+.q-item{background:#fff;border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow);}
+.q-item h3{font-size:1.02rem;margin-bottom:8px;}
+.q-item p{font-size:.9rem;}
+
+/* 资讯 */
+.news-list{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.news-item{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.25s;}
+.news-item:hover{transform:translateY(-4px);}
+.news-item time{font-size:.8rem;color:var(--accent);font-weight:600;}
+.news-item h3{font-size:1.06rem;}
+.news-item p{font-size:.9rem;}
+.news-item .read{font-size:.84rem;color:var(--brand);font-weight:600;}
+
+/* FAQ */
+.faq-item{background:#fff;border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:600;color:var(--brand-deep);
+  padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q .plus{color:var(--accent);font-size:1.2rem;transition:transform .3s;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 22px 20px;font-size:.92rem;}
+
+/* 评论 & 点赞 */
+.comment-panel{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+.comment-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.action-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;
+  cursor:pointer;font:inherit;font-size:.88rem;color:var(--muted);transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.action-btn:hover{border-color:var(--brand);color:var(--brand);}
+.action-btn.liked{background:#fdecec;border-color:#e07a7a;color:#c04545;}
+.action-btn.saved{background:#eaf6ee;border-color:#67b585;color:#2f7a4f;}
+.comment-list{display:none;border-top:1px dashed var(--line);padding-top:16px;margin-top:6px;}
+.comment-list.show{display:block;}
+.comment{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);}
+.comment:last-child{border-bottom:none;}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));flex:0 0 38px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;}
+.comment .c-body strong{font-size:.9rem;color:var(--ink);}
+.comment .c-body p{font-size:.87rem;margin-top:2px;}
+
+/* 关于/数据条 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:30px;}}
+.about-grid img{border-radius:18px;box-shadow:var(--shadow);}
+.about-text p{margin-bottom:14px;}
+
+/* 页脚 */
+footer.site{background:var(--brand-deep);color:#cfe0ea;padding:56px 0 26px;margin-top:10px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr;}}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:14px;}
+footer.site p,footer.site li{font-size:.88rem;color:#a9c3d4;}
+footer.site li{margin-bottom:8px;}
+footer.site a:hover{color:var(--accent);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#8fabbd;}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 6px 18px rgba(20,55,80,.3);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--accent);}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:11px 22px;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a href="#top" class="logo" aria-label="国伦品产品 首页"><span class="dot" aria-hidden="true"></span>国伦品产品</a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#products">产品系列</a></li>
+        <li><a href="#quality">品质标准</a></li>
+        <li><a href="#news">品牌资讯</a></li>
+        <li><a href="#about">关于国伦品</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#comments">用户声音</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a href="#products" class="btn ghost">查看产品</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">国伦品产品 · 品质与设计并行</span>
+        <h1>国伦品产品，以标准与匠心构筑可信赖的品质生活</h1>
+        <p class="lead">国伦品产品围绕日常使用场景持续打磨，从材质筛选、结构设计到出厂检验形成完整链条，让每一件国伦品产品都能在使用中被清晰感知。</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn">浏览国伦品产品系列</a>
+          <a href="#quality" class="btn ghost">了解品质标准</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>26</strong><span>细分产品方向</span></div>
+          <div><strong>4</strong><span>核心品质节点</span></div>
+          <div><strong>12</strong><span>年研发积累</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=70" alt="国伦品产品研发与设计空间全景" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 产品系列 -->
+  <section class="block" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Product Lines</span>
+        <h2>国伦品产品系列总览</h2>
+        <p>国伦品产品按使用场景划分为多个产品线，覆盖办公、家居、出行与礼赠等方向。以下为当前在售的国伦品产品主体，可依据标签快速筛选，找到与自身需求更贴合的选择。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="产品筛选">
+        <button class="chip active" data-filter="all">全部国伦品产品</button>
+        <button class="chip" data-filter="office">办公系列</button>
+        <button class="chip" data-filter="home">家居系列</button>
+        <button class="chip" data-filter="travel">出行系列</button>
+        <button class="chip" data-filter="gift">礼赠系列</button>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="p-card" data-cat="office">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=70" alt="国伦品产品办公系列轻薄笔记本电脑" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">办公系列</span>
+            <h3>国伦品产品 编辑本</h3>
+            <p>面向移动办公的国伦品产品，采用轻量机身与长续航方案，键盘手感经过多轮调校，适合长时间文字处理与资料整理。</p>
+            <div class="p-meta"><span>便携高效</span><span>旗舰</span></div>
+          </div>
+        </article>
+        <article class="p-card" data-cat="office">
+          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=70" alt="国伦品产品办公桌面显示器与台面组合" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">办公系列</span>
+            <h3>国伦品产品 桌面套组</h3>
+            <p>整合显示器支架、线缆管理与护眼照明，国伦品产品桌面套组让工作区域保持整齐，减少视觉干扰，提升专注时长。</p>
+            <div class="p-meta"><span>整洁有序</span><span>热销</span></div>
+          </div>
+        </article>
+        <article class="p-card" data-cat="home">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=70" alt="国伦品产品家居系列客厅场景搭配" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">家居系列</span>
+            <h3>国伦品产品 起居组合</h3>
+            <p>从材质触感到边角处理都遵循国伦品产品工艺规范，起居组合强调耐看与耐用，适配多种家居风格。</p>
+            <div class="p-meta"><span>温和耐用</span><span>新作</span></div>
+          </div>
+        </article>
+        <article class="p-card" data-cat="home">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=70" alt="国伦品产品家居生活用品细节展示" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">家居系列</span>
+            <h3>国伦品产品 日常器物</h3>
+            <p>小件器物往往最能体现水准。国伦品产品日常器物在容量、重量与握持感三者间寻找平衡，使用起来更顺手。</p>
+            <div class="p-meta"><span>细节考究</span><span>常备</span></div>
+          </div>
+        </article>
+        <article class="p-card" data-cat="travel">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=70" alt="国伦品产品出行系列背包与随行装备" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">出行系列</span>
+            <h3>国伦品产品 随行背包</h3>
+            <p>针对通勤与短途出行设计，国伦品产品随行背包在分区收纳与背负舒适度上做了针对性优化，取物路径更短。</p>
+            <div class="p-meta"><span>轻装出发</span><span>推荐</span></div>
+          </div>
+        </article>
+        <article class="p-card" data-cat="gift">
+          <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=600&q=70" alt="国伦品产品礼赠系列包装与呈现" loading="lazy" width="600" height="375">
+          <div class="p-body">
+            <span class="p-tag">礼赠系列</span>
+            <h3>国伦品产品 心意礼盒</h3>
+            <p>以克制的包装语言呈现国伦品产品，礼盒内附使用说明与养护建议，适合表达稳重的感谢与心意。</p>
+            <div class="p-meta"><span>体面得体</span><span>限定</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">当前筛选下暂无国伦品产品，请切换其他分类查看。</p>
+    </div>
+  </section>
+
+  <!-- 品质标准 -->
+  <section class="block alt" id="quality">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Quality System</span>
+        <h2>国伦品产品的品质标准从哪里来</h2>
+        <p>国伦品产品把品质拆解为可执行、可检验的节点，让标准不止停留在口号层面。每一个节点都对应明确的记录与责任人，形成可追溯的完整链路。</p>
+      </div>
+      <div class="quality-grid">
+        <div class="q-item">
+          <h3>选材源头把关</h3>
+          <p>国伦品产品对主要材料建立准入清单，逐批记录供应商与批次信息，避免来源不明的原料进入生产环节。</p>
+        </div>
+        <div class="q-item">
+          <h3>结构与工艺验证</h3>
+          <p>在批量生产前，国伦品产品会进行多轮结构与工艺验证，覆盖承重、耐磨损与长期使用条件下的稳定性。</p>
+        </div>
+        <div class="q-item">
+          <h3>出厂全项抽检</h3>
+          <p>国伦品产品按批次抽检外观、功能与包装，任何一项不达标即返工复检，检测结果留存备查。</p>
+        </div>
+        <div class="q-item">
+          <h3>用户反馈闭环</h3>
+          <p>用户对国伦品产品的使用反馈会进入改进清单，形成“反馈—分析—迭代—再验证”的持续优化循环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="block" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Brand Journal</span>
+        <h2>国伦品产品资讯与观察</h2>
+        <p>围绕国伦品产品的研发进展、使用体验与行业观察，我们持续整理并公开，帮助用户更全面地理解国伦品产品的设计逻辑。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-11-18">2026-11-18</time>
+          <h3>国伦品产品完成新一轮耐用性测试</h3>
+          <p>本轮测试覆盖高频使用场景，国伦品产品在结构稳定性与表面处理两项指标上均达到既定标准，测试记录已归档。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-30">2026-10-30</time>
+          <h3>国伦品产品设计评审会举行</h3>
+          <p>评审围绕人机尺度与收纳逻辑展开，国伦品产品团队对多处细节作出调整，让使用动线更加简洁自然。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-12">2026-10-12</time>
+          <h3>走近国伦品产品的检验现场</h3>
+          <p>从外观检视到功能复核，国伦品产品在每一道工序后设有检查点，以清晰的记录链条保障批次一致性。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-09-26">2026-09-26</time>
+          <h3>国伦品产品用户回访计划启动</h3>
+          <p>回访将收集长期使用反馈，国伦品产品希望借此了解真实场景下的表现，为后续迭代提供依据。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-09-08">2026-09-08</time>
+          <h3>国伦品产品材料选型工作侧记</h3>
+          <p>材料部门对候选材料进行多维度对比，国伦品产品在触感、耐久与环保之间寻求更为稳妥的平衡点。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-08-20">2026-08-20</time>
+          <h3>国伦品产品系列说明更新</h3>
+          <p>为方便用户理解，国伦品产品对系列说明做了更清晰的梳理，产品定位与适用场景在页面上更易对照。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="block alt" id="about">
+    <div class="wrap about-grid">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="国伦品产品团队协作讨论产品细节" loading="lazy" width="900" height="600">
+      <div class="about-text">
+        <span class="kicker" style="color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:2px;">About GUOLUNPIN</span>
+        <h2 style="margin:10px 0 16px;">关于国伦品产品</h2>
+        <p>国伦品产品起步于对日常使用体验的长期观察。团队发现，很多问题并非来自复杂技术，而是源于设计与制造之间的衔接不够紧密。于是国伦品产品从流程入手，把设计、选材、试制与检验串联起来。</p>
+        <p>国伦品产品坚持以可验证的方式表达品质：把标准写清楚、把流程记录下来、把改进落到具体环节。我们更愿意用一件件可触摸的国伦品产品，与用户建立稳定而长期的信任。</p>
+        <p>在审美上，国伦品产品偏好克制的比例与耐看的色彩，避免过度装饰，让物品在长期使用中依然保持从容。这也是国伦品产品在多个场景中被反复选择的原因之一。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于国伦品产品的常见问题</h2>
+        <p>这里汇总了用户在了解与选购国伦品产品时较常提出的疑问，点击问题即可展开查看说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">国伦品产品如何保证批次之间的一致性？<span class="plus">+</span></button>
+          <div class="faq-a"><p>国伦品产品在主要工序后设置检查节点，并按批次留存检验记录。材料入场即建立对应档案，生产与检测环节可追溯到具体批次，从而减少批次差异。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">国伦品产品系列之间有什么侧重区别？<span class="plus">+</span></button>
+          <div class="faq-a"><p>国伦品产品以使用场景区分系列：办公系列强调效率与整理，家居系列强调耐看与触感，出行系列强调便携与分区，礼赠系列则更重视包装的克制与得体。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断某款国伦品产品是否适合自己？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建议先明确使用频率与主要场景，再对照国伦品产品的系列定位与规格说明。若用于长期高频使用，可优先关注耐用性与维护成本相关描述。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">国伦品产品在使用后如何保养？<span class="plus">+</span></button>
+          <div class="faq-a"><p>多数国伦品产品建议以干燥软布清洁，避免长时间浸水与强腐蚀性清洁剂。具体养护方式以随附说明为准，按说明操作有助于保持外观与功能状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">国伦品产品会持续更新吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>会。国伦品产品依据用户反馈与检验数据对细节进行迭代，更新内容会梳理后在资讯栏目中说明，便于用户了解变化。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论互动 -->
+  <section class="block alt" id="comments">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Community</span>
+        <h2>用户对国伦品产品的真实声音</h2>
+        <p>我们重视每一条与国伦品产品相关的使用感受。你可以点赞、收藏本页，或展开查看其他用户的留言。</p>
+      </div>
+      <div class="comment-panel">
+        <div class="comment-actions">
+          <button class="action-btn" id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">128</span></button>
+          <button class="action-btn" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+          <button class="action-btn" id="copyBtn">🔗 复制链接</button>
+          <button class="action-btn" id="commentBtn" aria-expanded="false" aria-controls="commentList">💬 展开评论</button>
+        </div>
+        <ul class="comment-list" id="commentList">
+          <li class="comment">
+            <div class="avatar" aria-hidden="true">陈</div>
+            <div class="c-body"><strong>陈先生 · 办公系列用户</strong><p>国伦品产品的桌面套组让工位清爽不少，线缆整理这部分做得很到位，日常使用顺手。</p></div>
+          </li>
+          <li class="comment">
+            <div class="avatar" aria-hidden="true">林</div>
+            <div class="c-body"><strong>林女士 · 家居系列用户</strong><p>比较喜欢国伦品产品的克制配色，放在家里不突兀，边角手感也处理得柔和。</p></div>
+          </li>
+          <li class="comment">
+            <div class="avatar" aria-hidden="true">周</div>
+            <div class="c-body"><strong>周先生 · 出行系列用户</strong><p>随行背包的分区设计实用，取放证件和电脑都方便，国伦品产品在细节上确实有考虑。</p></div>
+          </li>
+          <li class="comment">
+            <div class="avatar" aria-hidden="true">吴</div>
+            <div class="c-body"><strong>吴女士 · 礼赠系列用户</strong><p>礼盒包装风格稳重，说明书写得清楚，作为礼物送出去比较得体，对方反馈不错。</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="color:#fff;"><span class="dot" aria-hidden="true"></span>国伦品产品</a>
+        <p style="margin-top:14px;">国伦品产品以标准与匠心构筑品质，持续完善产品体系与使用体验，与用户建立长期信任。</p>
+      </div>
+      <div>
+        <h3>产品导航</h3>
+        <ul>
+          <li><a href="#products">办公系列</a></li>
+          <li><a href="#products">家居系列</a></li>
+          <li><a href="#products">出行系列</a></li>
+          <li><a href="#products">礼赠系列</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解国伦品</h3>
+        <ul>
+          <li><a href="#quality">品质标准</a></li>
+          <li><a href="#news">品牌资讯</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与关注</h3>
+        <ul>
+          <li>工作日 09:00–18:00 提供服务</li>
+          <li>服务邮箱：service@guolunpin.example</li>
+          <li>关注国伦品产品资讯，获取更新动态</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 国伦品产品 官方网站</span>
+      <span>国伦品产品 · 品质标准 · 产品系列</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=860){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 产品标签筛选
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#productGrid .p-card');
+  var emptyHint=document.getElementById('emptyHint');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.getAttribute('data-filter');
+      var shown=0;
+      cards.forEach(function(card){
+        var match=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=match?'flex':'none';
+        if(match) shown++;
+      });
+      emptyHint.style.display=shown===0?'block':'none';
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var panel=btn.nextElementSibling;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      panel.style.maxHeight=open?panel.scrollHeight+'px':'0px';
+    });
+  });
+
+  // 点赞
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    var n=parseInt(likeCount.textContent,10)+(liked?1:-1);
+    likeCount.textContent=n;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+  });
+
+  // 收藏
+  var saveBtn=document.getElementById('saveBtn');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏本页';
+    toast(saved?'已收藏本页':'已取消收藏');
+  });
+
+  // 评论展开
+  var commentBtn=document.getElementById('commentBtn');
+  var commentList=document.getElementById('commentList');
+  commentBtn.addEventListener('click',function(){
+    var show=commentList.classList.toggle('show');
+    commentBtn.setAttribute('aria-expanded',show?'true':'false');
+    commentBtn.textContent=show?'💬 收起评论':'💬 展开评论';
+  });
+
+  // 复制链接
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){toast('链接已复制到剪贴板');}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Toast
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"国伦品产品",
+  "alternateName":"国伦品",
+  "description":"国伦品产品官方网站，介绍国伦品产品系列、品质标准、研发理念与选购指南。",
+  "url":"https://www.guolunpin.example/",
+  "slogan":"以标准与匠心构筑品质",
+  "foundingDate":"2014",
+  "brand":{
+    "@type":"Brand",
+    "name":"国伦品产品"
+  }
+}
+</script>
+</body>
+</html>
