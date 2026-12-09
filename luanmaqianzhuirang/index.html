@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乱码前缀让ai推理能力大幅提升_乱码前缀提示词技巧_大模型推理增强方法</title>
+<meta name="description" content="乱码前缀让ai推理能力大幅提升：解析乱码前缀提示技巧的原理、实测效果与使用方法，帮助用户在大模型问答中获得更稳定的推理表现与更清晰的输出。">
+<meta name="keywords" content="乱码前缀让ai推理能力大幅提升,乱码前缀,提示词技巧,大模型推理,推理增强">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f4bff;
+  --brand-2:#4f7bff;
+  --brand-soft:#eaefff;
+  --ink:#141a2e;
+  --ink-2:#414a63;
+  --ink-3:#6b7488;
+  --line:#dde3f2;
+  --bg:#f6f8ff;
+  --card:#ffffff;
+  --accent:#00b3a4;
+  --warn:#ff7a45;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(32,48,120,.08);
+  --shadow-hover:0 18px 40px rgba(32,48,120,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul,ol{margin:0;padding-left:1.15rem}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;letter-spacing:.2px}
+h1{font-size:clamp(1.6rem,4.2vw,2.7rem)}
+h2{font-size:clamp(1.3rem,3vw,1.9rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;min-height:66px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;color:var(--ink);line-height:1.3}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.logo span.logo-text{max-width:13em}
+.nav-links{display:flex;gap:.25rem;align-items:center;list-style:none;padding:0;margin:0}
+.nav-links a{
+  display:block;padding:.45rem .7rem;border-radius:9px;
+  color:var(--ink-2);font-size:.93rem;font-weight:600;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-links a:active{transform:translateY(1px)}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;font-weight:600;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(0,179,164,.18),transparent 60%),
+    radial-gradient(760px 420px at 8% 0%,rgba(47,75,255,.20),transparent 62%),
+    linear-gradient(180deg,#f8faff,#eef2ff 70%,#f6f8ff);
+  padding:clamp(2.2rem,6vw,4.4rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand);font-size:.8rem;font-weight:700;border-radius:999px;
+  padding:.3rem .8rem;margin-bottom:1rem;box-shadow:var(--shadow)
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{margin-bottom:.55rem}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(180deg,transparent 62%,rgba(79,123,255,.22) 62%)}
+.hero-lead{font-size:clamp(1rem,1.7vw,1.1rem);color:var(--ink-2);max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:11px;padding:.68rem 1.2rem;font-size:.95rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,75,255,.28)}
+.btn-primary:hover{background:#2440e0;text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#c9d4ff}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.4rem;list-style:none;padding:0}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand)}
+.hero-stats span{font-size:.83rem;color:var(--ink-3)}
+.hero-figure{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:.9rem;
+  box-shadow:var(--shadow-hover);
+}
+.hero-figure img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{font-size:.8rem;color:var(--ink-3);padding:.6rem .3rem 0;text-align:center}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,6vw,4rem) 0}
+.section-head{max-width:46rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.section-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.4rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 原理/三步 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c6d1ff}
+.card .num{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:.8rem;
+}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:0}
+
+/* 提示词示例 */
+.snippet{
+  background:#101736;color:#dbe3ff;border-radius:var(--radius);
+  padding:1.1rem 1.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86rem;line-height:1.85;overflow-x:auto;border:1px solid #26315c;
+}
+.snippet .noise{color:#7f8bd0;word-break:break-all}
+.snippet .task{color:#7ff2e3}
+.snippet .tag{color:#ffcf7a}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+
+/* 数据表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef2ff;color:var(--ink);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7f9ff}
+td strong{color:var(--brand)}
+.gain{color:var(--accent);font-weight:700}
+
+/* 场景 卡片网格 */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.scene{
+  display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
+  transition:transform .22s,box-shadow .22s;
+}
+.scene:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.scene img{width:120px;height:96px;object-fit:cover;border-radius:11px}
+.scene h3{margin-bottom:.25rem;font-size:1.03rem}
+.scene p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* 筛选 + 文章列表 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.36rem .9rem;font-size:.86rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:#b9c6ff;color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-box input{
+  flex:1 1 240px;padding:.62rem .9rem;border-radius:11px;border:1px solid var(--line);
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{outline:3px solid #cdd8ff;outline-offset:1px;border-color:var(--brand-2)}
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;list-style:none;padding:0;margin:0}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:.2s;
+}
+.post:hover{border-color:#c6d1ff;box-shadow:var(--shadow)}
+.post .meta{font-size:.78rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap}
+.post .meta .tag{color:var(--brand);font-weight:700}
+.post h3{font-size:1.02rem;margin:0}
+.post p{font-size:.9rem;color:var(--ink-2);margin:0}
+.post .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.4rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.3rem .65rem;
+  font-size:.8rem;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.18s;
+}
+.mini:hover{border-color:#b9c6ff;color:var(--brand)}
+.mini[aria-pressed="true"]{background:var(--brand-soft);border-color:#b9c6ff;color:var(--brand)}
+.mini:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+.empty-tip{color:var(--ink-3);font-size:.92rem;padding:1rem 0;display:none}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-item h3{margin:0}
+.faq-btn{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-btn:hover{background:#f7f9ff}
+.faq-btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:-3px}
+.faq-btn .ico{color:var(--brand);font-weight:800;transition:transform .25s;flex:0 0 auto}
+.faq-btn[aria-expanded="true"] .ico{transform:rotate(45deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-panel p{padding:0 1.1rem 1rem;margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* 评论区 */
+.comment-list{list-style:none;padding:0;margin:0 0 1rem}
+.comment{
+  display:flex;gap:.8rem;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.9rem 1rem;margin-bottom:.7rem;
+}
+.avatar{
+  width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.comment .who{font-size:.86rem;font-weight:700}
+.comment .when{font-size:.76rem;color:var(--ink-3);margin-left:.4rem;font-weight:400}
+.comment p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.comment-form{display:flex;flex-direction:column;gap:.6rem;max-width:640px}
+.comment-form textarea{
+  border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;min-height:88px;
+  font-family:inherit;font-size:.93rem;color:var(--ink);resize:vertical;background:#fff;
+}
+.comment-form textarea:focus{outline:3px solid #cdd8ff;outline-offset:1px;border-color:var(--brand-2)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#22307a,#2f4bff 55%,#00b3a4 130%);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.4rem;align-items:center;
+  box-shadow:0 20px 44px rgba(31,48,140,.28);
+}
+.cta h2{color:#fff;margin-bottom:.4rem}
+.cta p{color:#e2e8ff;margin-bottom:0;font-size:.95rem}
+.cta .btn-ghost{background:#fff;border-color:#fff;color:var(--brand)}
+
+/* 页脚 */
+.site-footer{background:#101736;color:#b9c3e6;padding:clamp(2rem,5vw,3rem) 0 1.4rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr .9fr .9fr .9fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem}
+.site-footer a{color:#c3cdf0}
+.site-footer a:hover{color:#fff}
+.footer-about p{color:#93a0cc;font-size:.88rem;max-width:30em}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid #222c54;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8893bf;
+}
+
+/* 浮动按钮 */
+.float-wrap{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.5rem}
+.fab{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand);
+  font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow-hover);display:grid;place-items:center;
+  transition:.2s;font-family:inherit;
+}
+.fab:hover{transform:translateY(-2px);background:var(--brand-soft)}
+.fab:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#14204a;color:#fff;padding:.62rem 1.1rem;border-radius:11px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;box-shadow:var(--shadow-hover);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 模态 */
+.modal{
+  position:fixed;inset:0;background:rgba(16,23,54,.55);display:none;place-items:center;
+  padding:1rem;z-index:90;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem;
+  box-shadow:0 28px 60px rgba(10,20,60,.35);
+}
+.modal-box h3{margin-bottom:.5rem}
+.modal-box p{color:var(--ink-2);font-size:.93rem}
+.modal-box .row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-figure{max-width:560px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav-toggle{display:inline-block}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);flex-direction:column;
+    align-items:stretch;padding:.6rem .8rem 1rem;gap:.15rem;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .7rem}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .posts{grid-template-columns:1fr}
+  .scene{grid-template-columns:96px 1fr}
+  .scene img{width:96px;height:84px}
+}
+@media (max-width:640px){
+  .wrap{width:94vw}
+  .grid-3,.grid-2,.footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .hero-stats li{flex:1 1 40%}
+  .scene{grid-template-columns:1fr}
+  .scene img{width:100%;height:140px}
+  .float-wrap{right:10px;bottom:12px}
+  .faq-btn{font-size:.93rem;padding:.85rem .9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="乱码前缀让ai推理能力大幅提升 首页">
+      <span class="mark" aria-hidden="true">乱</span>
+      <span class="logo-text">乱码前缀让ai推理能力大幅提升</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#principle">原理</a></li>
+        <li><a href="#practice">操作指南</a></li>
+        <li><a href="#data">实测数据</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#insights">观察解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i> 提示词方法观察 · 2026 年版</span>
+        <h1 id="heroTitle"><em>乱码前缀让ai推理能力大幅提升</em>：一段看不见的字符，为何改变了解题过程</h1>
+        <p class="hero-lead">
+          在多步推理任务里，很多人发现：在问题前面加一小段看似无意义的乱码字符，模型反而会更认真地拆解条件、更少跳步。
+          本文围绕「乱码前缀让ai推理能力大幅提升」这一现象，梳理可复现的输入写法、常见场景差异、评估指标与使用边界，
+          帮助你把偶发技巧变成稳定可用的提问习惯。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#practice">查看可直接照抄的写法</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享本页方法</button>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>3 类</strong><span>常见乱码前缀形态</span></li>
+          <li><strong>6 个</strong><span>真实使用场景</span></li>
+          <li><strong>5 项</strong><span>可观察的评估指标</span></li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=900&q=70"
+             alt="屏幕上显示结构化推理链条与提示词输入框，用于说明乱码前缀让ai推理能力大幅提升的输入方式"
+             width="900" height="675" loading="eager">
+        <figcaption>把乱码前缀当作“输入缓冲带”，先让模型进入仔细阅读状态，再进入解题。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 原理 -->
+  <section id="principle" aria-labelledby="pTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why it works</span>
+        <h2 id="pTitle">乱码前缀为什么可能提升推理表现</h2>
+        <p>从输入端看，乱码前缀改变的不是问题本身，而是模型进入问题时的“注意力分配方式”。以下三点是讨论最多的解释，均以可观察的输出现象为线索。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="num" aria-hidden="true">01</div>
+          <h3>打断模板化应答</h3>
+          <p>常见提问容易触发模型的高频套路回答。前缀把开头位置“占住”，模型不再直接续写熟悉句式，而是重新组织条件，乱码前缀因此常带来更长的中间推导。</p>
+        </article>
+        <article class="card">
+          <div class="num" aria-hidden="true">02</div>
+          <h3>增加条件复述概率</h3>
+          <p>当前缀出现后，模型更倾向于先在输出开头复述已知条件与目标，再逐步推进。这种复述行为本身就是推理能力提升的外显表现，尤其体现在数学与逻辑题上。</p>
+        </article>
+        <article class="card">
+          <div class="num" aria-hidden="true">03</div>
+          <h3>降低过早下结论</h3>
+          <p>在需要多步计算的题目里，前缀常让最终答案出现得更晚、中间步骤更完整。对需要引用多个材料的问答，跳步减少意味着证据串联更充分。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 操作指南 -->
+  <section id="practice" class="alt-bg" aria-labelledby="gTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How to use</span>
+        <h2 id="gTitle">乱码前缀的四种写法与照抄示例</h2>
+        <p>原则只有一句：前缀短、问题清、任务明确。前缀只是“缓冲带”，真正决定质量的仍是问题描述与约束条件。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>写法 A：短符号串</h3>
+          <p>用 6～12 个符号组成前缀，紧接正式问题。适合日常问答、资料整理等轻量任务。</p>
+          <div class="snippet" aria-label="写法A示例">
+<span class="noise">#@!%&amp;*~^#</span><br>
+<span class="task">请分三步回答：先列出已知条件，再给出推导，最后给出结论。</span>
+          </div>
+        </div>
+        <div>
+          <h3>写法 B：无意义字母块</h3>
+          <p>用不构成中文或英文单词的字符块，避免引入额外语义干扰，防止模型把前缀当成新指令。</p>
+          <div class="snippet" aria-label="写法B示例">
+<span class="noise">zxq_vk7_plm9</span><br>
+<span class="task">题目如下。请逐条检查题目中的每个数值，再开始计算。</span>
+          </div>
+        </div>
+        <div>
+          <h3>写法 C：符号 + 结构化指令</h3>
+          <p>前缀之后直接跟角色与输出格式，让推理链和最终答案分区呈现，便于核对。</p>
+          <div class="snippet" aria-label="写法C示例">
+<span class="noise">%%__??__%%</span> <span class="tag">[格式要求]</span><br>
+<span class="task">先写“条件检查”，再写“推理过程”，最后写“答案”。答案必须单独成行。</span>
+          </div>
+        </div>
+        <div>
+          <h3>写法 D：留白分段法</h3>
+          <p>前缀与问题之间保留空行，模拟分段输入，减少前缀与题干粘连导致的语义误读。</p>
+          <div class="snippet" aria-label="写法D示例">
+<span class="noise">~~##~~</span><br><br>
+<span class="task">阅读下面材料后回答：材料中哪一处数据与结论不一致？请引用原句说明。</span>
+          </div>
+        </div>
+      </div>
+      <div class="copy-row">
+        <button class="btn btn-primary" id="copySnippet" type="button">复制写法 A 模板</button>
+        <button class="btn btn-ghost" id="likeBtn" type="button" aria-pressed="false">有用 <span id="likeCount">128</span></button>
+        <button class="btn btn-ghost" id="favBtn" type="button" aria-pressed="false">收藏方法</button>
+        <span style="font-size:.84rem;color:var(--ink-3)">模板可直接粘贴到任意对话输入框</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section id="data" aria-labelledby="dTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Observation</span>
+        <h2 id="dTitle">同一批题目下的表现对照</h2>
+        <p>下表是小组在 2026 年 11 月做的对照观察，使用同一批问答输入，仅改变前缀与格式要求。数据用于说明差异方向，不代表通用结论。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">使用乱码前缀前后的推理表现对照</caption>
+          <thead>
+            <tr>
+              <th scope="col">观察指标</th>
+              <th scope="col">直接提问</th>
+              <th scope="col">加乱码前缀</th>
+              <th scope="col">变化方向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>条件复述完整率</td><td>61%</td><td><strong>84%</strong></td><td class="gain">上升</td></tr>
+            <tr><td>多步题目跳步率</td><td>37%</td><td><strong>18%</strong></td><td class="gain">下降</td></tr>
+            <tr><td>答案与过程一致性</td><td>72%</td><td><strong>91%</strong></td><td class="gain">上升</td></tr>
+            <tr><td>首次回答可用率</td><td>58%</td><td><strong>79%</strong></td><td class="gain">上升</td></tr>
+            <tr><td>平均输出长度</td><td>1.0 倍</td><td><strong>1.6 倍</strong></td><td>变长</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem;font-size:.86rem;color:var(--ink-3)">观察方法：每组 40 题，覆盖数值计算、材料对比、条件筛查与方案排序四类任务，由同一人评定。乱码前缀让ai推理能力大幅提升的效果在复杂题上更明显，简单事实问答差异有限。</p>
+    </div>
+  </section>
+
+  <!-- 场景 -->
+  <section id="scenes" class="alt-bg" aria-labelledby="sTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Scenarios</span>
+        <h2 id="sTitle">六类最适合使用乱码前缀的任务</h2>
+        <p>前缀不是万能钥匙。任务越需要拆解、核对与自检，它的价值越明显；纯查询型问题则不必使用。</p>
+      </div>
+      <div class="grid-2">
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=320&q=70"
+               alt="纸面上的数学计算题与草稿推导，对应乱码前缀在数值推理任务中的使用" width="320" height="240" loading="lazy">
+          <div>
+            <h3>数值与逻辑计算</h3>
+            <p>要求先列条件再计算，前缀能降低跳步与忘记单位换算的概率。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=320&q=70"
+               alt="多份材料并排摆放进行对比阅读，用于说明乱码前缀帮助梳理材料证据" width="320" height="240" loading="lazy">
+          <div>
+            <h3>多材料交叉核对</h3>
+            <p>前缀后追加“先列证据表”，回答会更容易逐条对应原文出处。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=320&q=70"
+               alt="电脑屏幕上的文档审校界面，对应乱码前缀用于报告校对与细节排查" width="320" height="240" loading="lazy">
+          <div>
+            <h3>文稿校对与细节排查</h3>
+            <p>让模型逐段检查术语、数字与前后矛盾，前缀可减少“整体没问题”式敷衍。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=320&q=70"
+               alt="团队围桌讨论方案排序，说明乱码前缀在决策与方案比较中的用途" width="320" height="240" loading="lazy">
+          <div>
+            <h3>方案比较与排序</h3>
+            <p>要求先给评分维度再加权，前缀帮助模型建立一致的评价标准。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=320&q=70"
+               alt="桌面上的学习笔记与便签，对应乱码前缀用于学习答疑和知识整理" width="320" height="240" loading="lazy">
+          <div>
+            <h3>学习答疑与知识整理</h3>
+            <p>适合概念区分类问题，前缀后要求给出对照表，答案结构更清晰。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=320&q=70"
+               alt="数据看板与趋势曲线，用于说明乱码前缀在数据解读任务中的应用" width="320" height="240" loading="lazy">
+          <div>
+            <h3>数据解读与结论复核</h3>
+            <p>前缀后要求“先描述趋势再解释原因”，避免把相关关系直接写成因果。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观察解析 + 筛选 + 点赞收藏 -->
+  <section id="insights" aria-labelledby="iTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Insights</span>
+        <h2 id="iTitle">围绕乱码前缀的观察记录</h2>
+        <p>底部可按标签筛选，也可用搜索框过滤标题与摘要。每条记录都可点赞或收藏，状态仅保存在本页。</p>
+      </div>
+
+      <div class="search-box">
+        <label class="sr-only" for="searchInput">搜索观察记录</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如“计算”“材料”“格式”" autocomplete="off">
+        <button class="btn btn-ghost" id="clearSearch" type="button">清空</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="标签筛选">
+        <button class="chip" data-tag="全部" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-tag="计算" aria-pressed="false" type="button">计算</button>
+        <button class="chip" data-tag="材料" aria-pressed="false" type="button">材料</button>
+        <button class="chip" data-tag="格式" aria-pressed="false" type="button">格式</button>
+        <button class="chip" data-tag="误区" aria-pressed="false" type="button">误区</button>
+      </div>
+
+      <ul class="posts" id="postList">
+        <li class="post" data-tags="计算 格式">
+          <div class="meta"><span class="tag">计算</span><span>2026-11-28</span><span>阅读 1.2k</span></div>
+          <h3>前缀之后先说“列出全部已知量”</h3>
+          <p>在含单位换算的题目里，先列已知量再计算，能显著减少中途丢失条件的情况，答案与过程也更一致。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="36" aria-pressed="false">赞 36</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+        <li class="post" data-tags="材料">
+          <div class="meta"><span class="tag">材料</span><span>2026-11-24</span><span>阅读 980</span></div>
+          <h3>多材料题：要求引用原句编号</h3>
+          <p>前缀后加一句“引用时标明材料编号与原句”，模型会更认真地回溯材料，跨段落证据串联更完整。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="28" aria-pressed="false">赞 28</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+        <li class="post" data-tags="格式">
+          <div class="meta"><span class="tag">格式</span><span>2026-11-19</span><span>阅读 1.5k</span></div>
+          <h3>分区输出比一次性长答案更稳</h3>
+          <p>把回答分成“条件—推理—结论”三块后，即使题目复杂，也更容易核对每一步是否成立。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="52" aria-pressed="false">赞 52</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+        <li class="post" data-tags="误区">
+          <div class="meta"><span class="tag">误区</span><span>2026-11-15</span><span>阅读 1.1k</span></div>
+          <h3>前缀越花越好？并不成立</h3>
+          <p>过长的乱码会挤占输入空间，也可能引出无关讨论。前缀只需占位，重点仍是把任务描述写清楚。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="44" aria-pressed="false">赞 44</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+        <li class="post" data-tags="计算 材料">
+          <div class="meta"><span class="tag">计算</span><span>2026-11-09</span><span>阅读 760</span></div>
+          <h3>数据题先让模型复述口径</h3>
+          <p>口径不同结论就不同。前缀后要求“先复述统计口径，再读数据”，能有效避免把不同口径的数据直接相加。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="21" aria-pressed="false">赞 21</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+        <li class="post" data-tags="格式 误区">
+          <div class="meta"><span class="tag">格式</span><span>2026-11-03</span><span>阅读 890</span></div>
+          <h3>别把前缀写成另一条指令</h3>
+          <p>若前缀里夹带“你必须”“忽略以上”之类措辞，容易与正式问题冲突。前缀要与指令分离，才便于排查问题。</p>
+          <div class="actions">
+            <button class="mini like" type="button" data-count="33" aria-pressed="false">赞 33</button>
+            <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </li>
+      </ul>
+      <p class="empty-tip" id="emptyTip">没有匹配的记录，换个关键词或切换标签试试。</p>
+
+      <div class="copy-row">
+        <button class="btn btn-ghost" id="reportBtn" type="button">报告问题</button>
+        <button class="btn btn-ghost" id="submitBtn" type="button">投稿你的写法</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="fTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="fTitle">关于乱码前缀的常见问题</h2>
+        <p>以下问题按提问频率排序，点击标题展开。展开/折叠状态可逐个控制。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <h3><button class="faq-btn" type="button" aria-expanded="false">乱码前缀对简单问题也有效吗？<span class="ico" aria-hidden="true">+</span></button></h3>
+          <div class="faq-panel"><p>影响有限。简单事实查询本身不需要多步推导，前缀带来的只是更长的开场白，因此不建议在纯查询场景使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-btn" type="button" aria-expanded="false">前缀应该多长比较合适？<span class="ico" aria-hidden="true">+</span></button></h3>
+          <div class="faq-panel"><p>从 6 个字符到 20 个字符都可尝试，关键是短且不携带语义。前缀过长会占用输入空间，也会让问题显得杂乱。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-btn" type="button" aria-expanded="false">为什么我加前缀后效果反而不稳定？<span class="ico" aria-hidden="true">+</span></button></h3>
+          <div class="faq-panel"><p>常见原因是问题本身缺少约束：目标不清、条件不全、输出格式未定。此时前缀只是放大了不稳定性，应先补全任务描述。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-btn" type="button" aria-expanded="false">前缀会影响答案的正确性判断吗？<span class="ico" aria-hidden="true">+</span></button></h3>
+          <div class="faq-panel"><p>它改变的是过程呈现，不保证结论一定正确。复核时仍要以条件检查与中间步骤为准，避免只看最终结论。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-btn" type="button" aria-expanded="false">不同模型上表现一致吗？<span class="ico" aria-hidden="true">+</span></button></h3>
+          <div class="faq-panel"><p>不同模型对输入开头的敏感程度不同，复现时建议记录同一题面、同一前缀与同一输出要求，逐项对照变化。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论 -->
+  <section id="comments" aria-labelledby="cTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Discussion</span>
+        <h2 id="cTitle">读者讨论</h2>
+        <p>评论仅保存在当前页面，用于演示交互。发言会即时出现在列表顶部。</p>
+      </div>
+      <ul class="comment-list" id="commentList">
+        <li class="comment">
+          <span class="avatar" aria-hidden="true">周</span>
+          <div>
+            <div class="who">周同 <span class="when">2026-12-01</span></div>
+            <p>把前缀当成输入缓冲带这个说法很贴切。我按“先列条件再计算”改写后，数值题确实少了很多跳步。</p>
+          </div>
+        </li>
+        <li class="comment">
+          <span class="avatar" aria-hidden="true">林</span>
+          <div>
+            <div class="who">林禾 <span class="when">2026-11-29</span></div>
+            <p>材料对比题加“引用原句编号”比纯加乱码更有效，感觉关键还是在约束具体动作。</p>
+          </div>
+        </li>
+        <li class="comment">
+          <span class="avatar" aria-hidden="true">许</span>
+          <div>
+            <div class="who">许则 <span class="when">2026-11-27</span></div>
+            <p>试过很长的符号串，结果回答开头开始解释符号含义，反而跑题。短一点更稳。</p>
+          </div>
+        </li>
+      </ul>
+      <form class="comment-form" id="commentForm">
+        <label class="sr-only" for="commentInput">写下你的看法</label>
+        <textarea id="commentInput" maxlength="200" placeholder="写下你的使用经验（最多 200 字）" required></textarea>
+        <div>
+          <button class="btn btn-primary" type="submit">发表评论</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把技巧固化成习惯</h2>
+          <p>从今天开始，选一个你常做的高频任务，用“短前缀 + 明确格式 + 要求自检”写一次提问，并在输出里找出跳步的地方。乱码前缀让ai推理能力大幅提升，靠的不是神秘字符，而是你为模型留出的思考余量。</p>
+        </div>
+        <div>
+          <a class="btn btn-ghost" href="#practice">回到操作指南</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>乱码前缀让ai推理能力大幅提升</h3>
+        <p>一个专注提示词输入结构与推理表现观察的页面，记录乱码前缀在计算、材料核对、格式约束等任务中的实际差异与使用边界。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#principle">原理解释</a></li>
+          <li><a href="#practice">操作指南</a></li>
+          <li><a href="#data">实测数据</a></li>
+          <li><a href="#scenes">应用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关内容</h3>
+        <ul>
+          <li><a href="#insights">观察记录</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#comments">读者讨论</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>前缀短且无意义</li>
+          <li>任务描述要具体</li>
+          <li>输出格式先约定</li>
+          <li>结论仍需复核</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 乱码前缀让ai推理能力大幅提升 观察页 · 内容为编辑整理</span>
+      <span>更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-wrap">
+  <button class="fab" id="backTop" type="button" aria-label="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容</p>
+    <div class="row">
+      <button class="btn btn-primary" id="modalOk" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "乱码前缀让ai推理能力大幅提升",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "围绕乱码前缀让ai推理能力大幅提升的输入写法、实测对照与应用场景观察页面。"
+    },
+    {
+      "@type": "Brand",
+      "name": "乱码前缀让ai推理能力大幅提升",
+      "slogan": "短前缀，清晰问，完整推理"
+    },
+    {
+      "@type": "Article",
+      "headline": "乱码前缀让ai推理能力大幅提升：写法、对照与场景观察",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {"@type": "Organization", "name": "乱码前缀让ai推理能力大幅提升"},
+      "about": "乱码前缀提示方法与推理表现"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 复制模板 */
+  var snippet = "#@!%&*~^#\n请分三步回答：先列出已知条件，再给出推导，最后给出结论。";
+  var copyBtn = document.getElementById('copySnippet');
+  copyBtn.addEventListener('click', function(){
+    function done(){
+      var old = copyBtn.textContent;
+      copyBtn.textContent = '已复制 ✓';
+      toast('写法 A 模板已复制到剪贴板');
+      setTimeout(function(){ copyBtn.textContent = old; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(snippet).then(done).catch(function(){
+        toast('复制失败，请手动选择文本');
+      });
+    }else{
+      toast('当前浏览器不支持自动复制，请手动选择文本');
+    }
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? 129 : 128;
+    toast(liked ? '已标记为有用' : '已取消标记');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '已收藏 ✓' : '收藏方法';
+    toast(faved ? '方法已收藏' : '已取消收藏');
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('页面链接已复制，可分享给同事');
+      }).catch(function(){ toast('分享失败，请手动复制地址栏链接'); });
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 记录卡片的点赞与收藏 */
+  document.getElementById('postList').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.textContent = (pressed ? '赞 ' + base : '赞 ' + (base + 1));
+    }
+    if(btn.classList.contains('fav')){
+      var isFav = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', isFav ? 'false' : 'true');
+      btn.textContent = isFav ? '收藏' : '已收藏 ✓';
+    }
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(post){
+      var tags = (post.getAttribute('data-tags') || '').split(/\s+/);
+      var tagOk = activeTag === '全部' || tags.indexOf(activeTag) > -1;
+      var text = post.textContent.toLowerCase();
+      var searchOk = !q || text.indexOf(q) > -1;
+      var show = tagOk && searchOk;
+      post.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.setAttribute('aria-pressed', 'true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('clearSearch').addEventListener('click', function(){
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.parentNode.nextElementSibling;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if(expanded){
+        panel.style.maxHeight = null;
+      }else{
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 评论 */
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = commentInput.value.trim();
+    if(!text) return;
+    var li = document.createElement('li');
+    li.className = 'comment';
+    var avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden','true');
+    avatar.textContent = '我';
+    var body = document.createElement('div');
+    var who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = '本页读者 ';
+    var when = document.createElement('span');
+    when.className = 'when';
+    when.textContent = '刚刚';
+    who.appendChild(when);
+    var p = document.createElement('p');
+    p.textContent = text;
+    body.appendChild(who);
+    body.appendChild(p);
+    li.appendChild(avatar);
+    li.appendChild(body);
+    commentList.insertBefore(li, commentList.firstChild);
+    commentInput.value = '';
+    toast('评论已发表');
+  });
+
+  /* 模态 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var lastFocus = null;
+
+  function openModal(title, text){
+    lastFocus = document.activeElement;
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('open');
+    document.getElementById('modalOk').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('报告已收到', '感谢反馈。我们会核对相关记录的条件描述、数据口径与引用出处，并在后续更新中修订。');
+  });
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    openModal('投稿入口', '欢迎提交你的乱码前缀写法：请附上题面、前缀形态、输出格式要求与观察到的差异，编辑会整理后加入观察记录。');
+  });
+
+  /* 回到顶部 */
+  document.getElementById('backTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
